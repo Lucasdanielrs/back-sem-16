@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Loja Parceira</title>
+</head>
+
+<body>
+
+    <h1>Loja Parceira</h1>
+
+    <p>Consulta de produtos da API</p>
+
+    <button onclick="buscarProdutos()">
+        Consultar produtos
+    </button>
+
+    <div id="resultado"></div>
+
+    <script>
+
+        async function buscarProdutos() {
+
+            try {
+
+                const resposta = await fetch(
+                    "http://localhost:3000/produtos"
+                );
+
+                const produtos = await resposta.json();
+
+                document.getElementById("resultado").innerHTML =
+                    produtos.map(produto => `
+                        <p>
+                            ${produto.nome} -
+                            R$ ${produto.preco}
+                        </p>
+                    `).join("");
+
+            } catch (erro) {
+
+                console.error(erro);
+
+                document.getElementById("resultado").innerHTML =
+                    "Erro ao acessar a API.";
+
+            }
+
+        }
+
+    </script>
+
+</body>
+
+</html>
